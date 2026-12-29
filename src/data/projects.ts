@@ -71,7 +71,7 @@ export const projects: Project[] = [
         '토큰 사용량 추적 및 요청 제한.',
       ],
     },
-    stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'LLM APIs'],
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'LLM APIs'],
     repo: 'https://github.com/luizrfcdev/koreanflashgen-showcase',
     live: { url: 'https://koreanflashgen.com', label: { en: 'Open the site', pt: 'Abrir o site', ko: '사이트 열기' } },
     prints: [
