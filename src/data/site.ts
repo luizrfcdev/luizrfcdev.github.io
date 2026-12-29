@@ -3,7 +3,7 @@ import type { Locale, Text } from '../i18n';
 export const person = {
   name: 'Luiz Figueiredo',
   email: 'luizrfcdev@gmail.com',
-  github: 'https://github.com/loulouizz',
+  github: 'https://github.com/luizrfcdev',
   linkedin: 'https://www.linkedin.com/in/luizfigueiredodev/',
 };
 

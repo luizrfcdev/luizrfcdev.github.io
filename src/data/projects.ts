@@ -72,7 +72,7 @@ export const projects: Project[] = [
       ],
     },
     stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'LLM APIs'],
-    repo: 'https://github.com/loulouizz/koreanflashgen-showcase',
+    repo: 'https://github.com/luizrfcdev/koreanflashgen-showcase',
     live: { url: 'https://koreanflashgen.com', label: { en: 'Open the site', pt: 'Abrir o site', ko: '사이트 열기' } },
     prints: [
       { file: 'koreanflashgen-home-{lang}.png', device: 'browser', label: { en: 'Home page', pt: 'Página inicial', ko: '첫 화면' } },
@@ -133,7 +133,7 @@ export const projects: Project[] = [
       ],
     },
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'LLM APIs', 'Flutter'],
-    repo: 'https://github.com/loulouizz/jisikcore-showcase',
+    repo: 'https://github.com/luizrfcdev/jisikcore-showcase',
     prints: [
       { file: 'jisikcore-home.jpg', device: 'phone', label: { en: 'Home', pt: 'Tela inicial', ko: '홈' } },
       { file: 'jisikcore-answer.jpg', device: 'phone', label: { en: 'Answer with sources', pt: 'Resposta com fontes', ko: '출처가 있는 답변' } },
@@ -186,7 +186,7 @@ export const projects: Project[] = [
       ],
     },
     stack: ['Flutter', 'Dart', 'LLM APIs', 'PostgreSQL'],
-    repo: 'https://github.com/loulouizz/workoutpad-showcase',
+    repo: 'https://github.com/luizrfcdev/workoutpad-showcase',
     prints: [
       { file: 'workoutpad-note.jpg', device: 'phone', label: { en: 'Write the workout', pt: 'Anotar o treino', ko: '운동 기록' } },
       { file: 'workoutpad-calendar.jpg', device: 'phone', label: { en: 'Training days', pt: 'Dias de treino', ko: '운동한 날' } },
@@ -225,7 +225,7 @@ export const projects: Project[] = [
       ],
     },
     stack: ['Flutter', 'BLoC', 'Firebase', 'Hive'],
-    repo: 'https://github.com/loulouizz/podomoro-showcase',
+    repo: 'https://github.com/luizrfcdev/podomoro-showcase',
     live: {
       url: 'https://play.google.com/store/apps/details?id=com.luizrfcdev.podomoro_bloc',
       label: { en: 'See it on Google Play', pt: 'Ver no Google Play', ko: 'Google Play에서 보기' },

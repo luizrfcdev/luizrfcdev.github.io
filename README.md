@@ -19,5 +19,5 @@ Missing screenshots and résumé show as dashed placeholders in development and 
 
 ## Deploy
 
-Every push to `main` builds the site and publishes it at https://loulouizz.github.io (`.github/workflows/deploy.yml`).
+Every push to `main` builds the site and publishes it at https://luizrfcdev.github.io (`.github/workflows/deploy.yml`).
 The repository must use GitHub Actions as its Pages source. The address is set in `astro.config.mjs`.
