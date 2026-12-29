@@ -1,0 +1,25 @@
+---
+import { languages, skills, ui } from '../data/site';
+import type { Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const rows = [...skills.map((s) => [s.group[lang], s.items]), [languages.group[lang], languages.items[lang]]];
+---
+
+<section class="wrap stack" id="stack">
+  <h2 class="reveal">{ui.stack[lang]}</h2>
+  <dl>
+    {
+      rows.map(([group, items], i) => (
+        <div class="reveal" style={`--i:${i}`}>
+          <dt>{group}</dt>
+          <dd>{items}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

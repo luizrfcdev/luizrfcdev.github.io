@@ -1,0 +1,41 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { Print } from '../data/projects';
+import type { Locale } from '../i18n';
+
+interface Props {
+  print: Print;
+  project: string;
+  lang: Locale;
+}
+
+const { print, project, lang } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/prints/*.{png,jpg,jpeg,webp}', { eager: true });
+const file = print.file.replace('{lang}', lang === 'pt' ? 'pt' : 'en');
+const image = files[`../assets/prints/${file}`]?.default;
+const phone = print.device === 'phone';
+---
+
+{
+  image && (
+    <figure class:list={['print', print.device]}>
+      <Image
+        src={image}
+        alt={`${project}: ${print.label[lang]}`}
+        widths={phone ? [240, 480] : [480, 960, 1280]}
+        sizes={phone ? '230px' : '(max-width: 760px) 90vw, 620px'}
+      />
+    </figure>
+  )
+}
+{
+  !image && import.meta.env.DEV && (
+    <figure class:list={['print', 'missing', print.device]}>
+      <figcaption>
+        <b>{print.label[lang]}</b>
+        {file}
+      </figcaption>
+    </figure>
+  )
+}

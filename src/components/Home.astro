@@ -1,0 +1,30 @@
+---
+import type { Locale } from '../i18n';
+import Base from '../layouts/Base.astro';
+import Contact from './Contact.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Projects from './Projects.astro';
+import Stack from './Stack.astro';
+import Statement from './Statement.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<Base lang={lang}>
+  <Header lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <Statement lang={lang} />
+    <Projects lang={lang} />
+    <Stack lang={lang} />
+  </main>
+  <Contact lang={lang} />
+  <script>
+    import '../scripts/motion';
+  </script>
+</Base>

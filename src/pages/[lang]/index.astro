@@ -1,0 +1,12 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Home from '../../components/Home.astro';
+import { defaultLocale, locales } from '../../i18n';
+
+export const getStaticPaths = () =>
+  locales.filter((lang) => lang !== defaultLocale).map((lang) => ({ params: { lang }, props: { lang } }));
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<Home lang={Astro.props.lang} />

@@ -1,0 +1,49 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles/global.css';
+import { intro, person } from '../data/site';
+import { defaultLocale, htmlLang, localePath, locales, type Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const title = `${person.name}, Software Engineer & AI Engineer`;
+const absolute = (l: Locale) => new URL(localePath(l), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={intro[lang]} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={intro[lang]} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {
+      Astro.site && (
+        <>
+          <link rel="canonical" href={absolute(lang)} />
+          <meta property="og:url" content={absolute(lang)} />
+          {locales.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={absolute(l)} />)}
+          <link rel="alternate" hreflang="x-default" href={absolute(defaultLocale)} />
+        </>
+      )
+    }
+    <script is:inline>
+      // The entrance plays once per visit, not again on every language change.
+      try {
+        if (sessionStorage.intro) document.documentElement.classList.add('no-intro');
+        sessionStorage.intro = '1';
+      } catch {}
+    </script>
+    <noscript><style>.drawer { grid-template-rows: 1fr !important; visibility: visible !important; }</style></noscript>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

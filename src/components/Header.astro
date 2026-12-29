@@ -1,0 +1,35 @@
+---
+import { person, ui } from '../data/site';
+import { htmlLang, localeLabels, localePath, locales, type Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const sections = [
+  ['home', ui.home],
+  ['projects', ui.projects],
+  ['stack', ui.stack],
+  ['contact', ui.contact],
+] as const;
+---
+
+<header class="top">
+  <div class="wrap">
+    <b>{person.name}</b>
+    <nav class="langs" aria-label={ui.siteLanguage[lang]}>
+      {
+        locales.map((l) => (
+          <a href={localePath(l)} lang={htmlLang[l]} hreflang={htmlLang[l]} aria-current={l === lang ? 'page' : undefined}>
+            {localeLabels[l]}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+<nav class="nav" id="nav" aria-label={ui.sections[lang]}>
+  <i aria-hidden="true"></i>
+  {sections.map(([id, label], i) => <a href={`#${id}`} aria-current={i === 0 ? 'true' : undefined}>{label[lang]}</a>)}
+</nav>

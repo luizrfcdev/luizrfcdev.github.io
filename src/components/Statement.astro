@@ -1,0 +1,14 @@
+---
+import { statement } from '../data/site';
+import type { Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const words = statement[Astro.props.lang].split(' ');
+---
+
+<section class="wrap statement">
+  <p id="statement">{words.map((word) => <><span>{word}</span>{' '}</>)}</p>
+</section>
