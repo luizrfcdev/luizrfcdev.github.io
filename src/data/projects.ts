@@ -88,7 +88,7 @@ export const projects: Project[] = [
     id: 'jisikcore',
     name: 'JisikCore',
     logo: { file: 'jisikcore.svg', tile: ['#1d3a3b', '#050d0e'], size: '74%' },
-    status: { en: 'Study project, deployed on AWS', pt: 'Projeto de estudo, publicado na AWS', ko: '학습 프로젝트, AWS에 배포' },
+    status: { en: 'Study project', pt: 'Projeto de estudo', ko: '학습 프로젝트' },
     title: {
       en: 'RAG-Based Korean Learning Assistant',
       pt: 'Assistente de estudo de coreano com RAG',
